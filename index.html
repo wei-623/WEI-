@@ -241,7 +241,7 @@
 <body>
 
     <div class="container" id="mainCard">
-        <h2 id="appTitle">WEI天氣</h2>
+        <h2 id="appTitle">🇹🇼 智慧天氣萬能曆</h2>
 
         <div id="alert-marquee" onclick="toggleAlertDetails()" data-state="summary" style="display: none;">
             <div class="alert-summary" id="marqueeText">讀取災害警報中...</div>
@@ -544,7 +544,7 @@
                     if (activeWarningData.length > 0) {
                         
                         // 🌟 警報分級並生成摘要
-                        let summaryText = `🚨 發現 ${activeWarningData.length} 則警特報 (資料來源: CWA)，點擊查看詳情！`;
+                        let summaryText = `🚨 發現 ${activeWarningData.length} 則警報 (資料來源: CWA)，點擊查看詳情！`;
                         let alertClass = 'alert-bg-default';
                         
                         if (activeWarningData.some(a => a.title.includes('颱風') || a.title.includes('地震') || a.title.includes('豪雨'))) {
@@ -637,7 +637,8 @@
             const option = { dateStyle: 'full', calendar: 'chinese', numberingSystem: 'hans' };
             try {
                 const lunarDate = new Intl.DateTimeFormat('zh-TW-u-ca-chinese', option).format(date);
-                document.getElementById('lunarDate').innerText = `🌝 農曆：${lunarDate.split(' ')[0]} (資料來源: CWA)`;
+                // 🌟 移除農曆的資料來源標註
+                document.getElementById('lunarDate').innerText = `🌝 農曆：${lunarDate.split(' ')[0]}`;
             } catch(e) { document.getElementById('lunarDate').innerText = "🌝 農曆計算失敗"; }
             const coords = cityCoords[city];
             if(coords) {
@@ -647,6 +648,7 @@
                         const sunrise = new Date(data.results.sunrise);
                         const sunset = new Date(data.results.sunset);
                         const fmt = (d) => `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+                        // 🌟 移除日出日落的資料來源標註
                         document.getElementById('sunInfo').innerText = `🌅 日出 ${fmt(sunrise)} / 🌇 日落 ${fmt(sunset)}`;
                     }
                 }).catch(() => { document.getElementById('sunInfo').innerText = "🌅 日出讀取失敗"; });
